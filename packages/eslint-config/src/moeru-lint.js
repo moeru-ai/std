@@ -10,6 +10,15 @@ import pkg from '../package.json' with { type: 'json' }
 const { positionals, values } = parseArgs({
   allowPositionals: true,
   options: {
+    'cache-location': {
+      type: 'string',
+    },
+    'cache-strategy': {
+      type: 'string',
+    },
+    'concurrency': {
+      type: 'string',
+    },
     'debug': {
       default: false,
       short: 'd',
@@ -53,7 +62,7 @@ if (values.version) {
   console.info(pkg.version)
 }
 else if (values.help) {
-  console.info('Usage: moeru-lint [--fix] [--flag <flag>]')
+  console.info('Usage: moeru-lint [--fix] [--flag <flag>] [--cache-strategy <strategy>] [--cache-location <path>] [--concurrency <n|auto>]')
 }
 else {
   const paths = positionals.length > 0 ? positionals : ['.']
@@ -62,6 +71,9 @@ else {
   const fixDangerously = values['fix-dangerously'] ? '--fix-dangerously' : ''
   const fixSuggestions = values['fix-suggestions'] ? '--fix-suggestions' : ''
   const cache = values['no-cache'] ? '' : '--cache'
+  const cacheLocation = values['cache-location'] ? ['--cache-location', values['cache-location']] : []
+  const cacheStrategy = values['cache-strategy'] ? ['--cache-strategy', values['cache-strategy']] : []
+  const concurrency = values.concurrency ? ['--concurrency', values.concurrency] : []
 
   // NOTICE: since oxlint cannot handle unsupported file paths, if
   // the committing files are all unsupported file paths (updating package.json, or flushing
@@ -69,7 +81,7 @@ else {
   //
   // To avoid this, we add the `--no-error-on-unmatched-pattern` flag to oxlint.
   const oxcArgs = ['--no-error-on-unmatched-pattern', fix, fixDangerously, fixSuggestions, ...paths].filter(v => v.length > 0)
-  const eslintArgs = [fix, cache, ...paths].filter(v => v.length > 0)
+  const eslintArgs = [fix, fixDangerously, fixSuggestions, cache, ...cacheLocation, ...cacheStrategy, ...concurrency, ...paths].filter(v => v.length > 0)
   const eslintFlags = values.flag?.join(',')
 
   if (values.debug) {

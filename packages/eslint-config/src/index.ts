@@ -1,6 +1,6 @@
 import type { OptionsConfig as AntfuOptions, Awaitable, OptionsAntislop, TypedFlatConfigItem } from '@antfu/eslint-config'
 
-import antfu, { isPackageInScope } from '@antfu/eslint-config'
+import antfu from '@antfu/eslint-config'
 
 import { merge } from '@moeru/std/merge'
 
@@ -15,6 +15,7 @@ import { preferArrow } from './configs/prefer-arrow'
 import { sonarjs } from './configs/sonarjs'
 import { sortPackageJsonWithScripts } from './configs/sort'
 import { detectNativeBackend, withNativeBackend } from './configs/typescript'
+import { isInScope } from './scope'
 
 export interface MoeruOptions extends AntfuOptions {
   antislop: boolean | OptionsAntislop
@@ -29,9 +30,9 @@ export interface MoeruOptions extends AntfuOptions {
 }
 
 const defaults: MoeruOptions = {
-  antislop: isPackageInScope('eslint-plugin-slop'),
+  antislop: isInScope('eslint-plugin-slop'),
   masknet: true,
-  oxlint: isPackageInScope('oxlint'),
+  oxlint: isInScope('oxlint'),
   perfectionist: true,
   preferArrow: true,
   sonarjs: true,

@@ -1,25 +1,31 @@
 import type { MoeruOptions } from '..'
 
-import { isPackageInScope } from '@antfu/eslint-config'
+import { isInScope } from '../scope'
 
 export const detectNativeBackend = (): MoeruOptions['typescriptNativeBackend'] => {
-  if (isPackageInScope('tsrs'))
+  if (isInScope('tsrs'))
     return 'tsrs'
 
-  if (isPackageInScope('@typescript/native'))
+  if (isInScope('@typescript/native'))
     return 'tsgo'
 
   return false
 }
 
 export const withNativeBackend = (options: MoeruOptions): MoeruOptions => {
-  const backend = options.typescriptNativeBackend
+  const normalized = options.typescript === true
+    ? {
+        ...options,
+        typescript: { tsconfigPath: './tsconfig.json' },
+      }
+    : options
+  const backend = normalized.typescriptNativeBackend
 
-  if (backend === false || options.typescript === false)
-    return options
+  if (backend === false || normalized.typescript === false)
+    return normalized
 
-  const current = typeof options.typescript === 'object'
-    ? options.typescript
+  const current = typeof normalized.typescript === 'object'
+    ? normalized.typescript
     : {}
   const tsconfigPath = 'tsconfigPath' in current
     ? current.tsconfigPath
@@ -30,7 +36,7 @@ export const withNativeBackend = (options: MoeruOptions): MoeruOptions => {
   const projectService = parserOptions?.projectService
 
   return {
-    ...options,
+    ...normalized,
     typescript: {
       ...current,
       parserOptions: {

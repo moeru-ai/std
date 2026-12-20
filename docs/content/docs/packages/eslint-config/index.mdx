@@ -83,7 +83,7 @@ You can also use the `moeru-lint` script to simplify setup:
 }
 ```
 
-`moeru-lint` enables [ESLint Caching](https://eslint.org/docs/latest/use/command-line-interface#caching) by default to speed things up, you can disable it with `--no-cache`.
+`moeru-lint` enables [ESLint Caching](https://eslint.org/docs/latest/use/command-line-interface#caching) by default to speed things up, you can disable it with `--no-cache`. `--cache-strategy`, `--cache-location` and `--concurrency` are forwarded to ESLint.
 
 ## With TypeScript 7 Native Backend
 
@@ -96,6 +96,8 @@ npm i -D typescript@^6 @typescript/native@npm:typescript@^7
 ```
 
 `@moeru/eslint-config` automatically detects `tsrs` first, then `@typescript/native`, or you can specify it explicitly (`typescriptNativeBackend: 'tsgo' | 'tsrs' | false`).
+
+`typescript: true` is treated as typed linting against `./tsconfig.json`. Pass `typescript: {}` for TypeScript without type-aware rules, or `typescript: false` to disable TypeScript support entirely.
 
 ## With Anti-Slop
 
