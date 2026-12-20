@@ -97,6 +97,14 @@ npm i -D typescript@^6 @typescript/native@npm:typescript@^7
 
 `@moeru/eslint-config` automatically detects `tsrs` first, then `@typescript/native`, or you can specify it explicitly (`typescriptNativeBackend: 'tsgo' | 'tsrs' | false`).
 
+## With Anti-Slop
+
+```package-install
+npm i -D eslint-plugin-slop
+```
+
+`@moeru/eslint-config` automatically detects `eslint-plugin-slop` and enables its rules against AI-generated slop (bloated comments, jargon, trivial wrappers). It complements the SonarJS rules instead of replacing them.
+
 ## Progressive Migration
 
 You may only want to enable some plugins initially, or progressively enable the remaining ones later.

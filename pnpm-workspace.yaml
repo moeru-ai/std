@@ -38,6 +38,7 @@ catalog:
   eslint-plugin-oxlint: ^1.98.0
   eslint-plugin-perfectionist: ^5.14.0
   eslint-plugin-prefer-arrow: ^1.2.3
+  eslint-plugin-slop: ^0.1.3
   eslint-plugin-sonarjs: ^4.2.3
   fumadocs-core: 15.6.4
   fumadocs-mdx: 11.6.11

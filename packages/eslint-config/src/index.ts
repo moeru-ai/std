@@ -1,9 +1,10 @@
-import type { OptionsConfig as AntfuOptions, Awaitable, TypedFlatConfigItem } from '@antfu/eslint-config'
+import type { OptionsConfig as AntfuOptions, Awaitable, OptionsAntislop, TypedFlatConfigItem } from '@antfu/eslint-config'
 
 import antfu, { isPackageInScope } from '@antfu/eslint-config'
 
 import { merge } from '@moeru/std/merge'
 
+import { antislopCompat, withAntislop } from './configs/antislop'
 import { deMorgan } from './configs/de-morgan'
 import { depend } from './configs/depend'
 import { ignores } from './configs/ignores'
@@ -16,6 +17,7 @@ import { sortPackageJsonWithScripts } from './configs/sort'
 import { detectNativeBackend, withNativeBackend } from './configs/typescript'
 
 export interface MoeruOptions extends AntfuOptions {
+  antislop: boolean | OptionsAntislop
   masknet: boolean
   oxlint: boolean | { oxlintrcPath: string }
   perfectionist: boolean
@@ -27,6 +29,7 @@ export interface MoeruOptions extends AntfuOptions {
 }
 
 const defaults: MoeruOptions = {
+  antislop: isPackageInScope('eslint-plugin-slop'),
   masknet: true,
   oxlint: isPackageInScope('oxlint'),
   perfectionist: true,
@@ -38,9 +41,10 @@ const defaults: MoeruOptions = {
 }
 
 export const moeru = (userOptions: Partial<MoeruOptions> = {}): Awaitable<TypedFlatConfigItem[]>[] => {
-  const options: MoeruOptions = withNativeBackend(merge(defaults, userOptions))
+  const options: MoeruOptions = withAntislop(withNativeBackend(merge(defaults, userOptions)))
 
   const results: Awaitable<TypedFlatConfigItem[]>[] = [
+    antislopCompat(options),
     deMorgan(),
     depend(),
     ignores(),
@@ -69,7 +73,7 @@ export const moeru = (userOptions: Partial<MoeruOptions> = {}): Awaitable<TypedF
 
 // eslint-disable-next-line ts/promise-function-async
 export const defineConfig = (userOptions: Partial<MoeruOptions> = {}, ...userConfigs: Array<Parameters<typeof antfu>[1]>): ReturnType<typeof antfu> => {
-  const options: MoeruOptions = withNativeBackend(merge(defaults, userOptions))
+  const options: MoeruOptions = withAntislop(withNativeBackend(merge(defaults, userOptions)))
 
   return antfu(options, ...moeru(options), ...userConfigs ?? [])
 }

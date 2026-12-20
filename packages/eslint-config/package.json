@@ -37,6 +37,7 @@
     "@typescript/native": "npm:typescript@^7.1.0",
     "eslint": "catalog:",
     "eslint-plugin-oxlint": "catalog:",
+    "eslint-plugin-slop": "catalog:",
     "tsrs": "^7.1.0",
     "typescript": ">=4.8.4 <6.1.0"
   },
@@ -45,6 +46,9 @@
       "optional": true
     },
     "eslint-plugin-oxlint": {
+      "optional": true
+    },
+    "eslint-plugin-slop": {
       "optional": true
     },
     "tsrs": {
@@ -69,6 +73,7 @@
     "@antfu/eslint-config": "catalog:",
     "eslint": "catalog:",
     "eslint-plugin-oxlint": "catalog:",
+    "eslint-plugin-slop": "catalog:",
     "tsrs": "catalog:",
     "typescript": "catalog:"
   }

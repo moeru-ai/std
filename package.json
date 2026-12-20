@@ -23,6 +23,7 @@
     "bumpp": "catalog:",
     "eslint": "catalog:",
     "eslint-plugin-oxlint": "catalog:",
+    "eslint-plugin-slop": "catalog:",
     "oxlint": "catalog:",
     "pkgroll": "catalog:",
     "tsrs": "catalog:",
