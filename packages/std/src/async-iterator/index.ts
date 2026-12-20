@@ -1,6 +1,7 @@
-// TODO: remove or deprecate once widely supported by runtimes
-// Caniuse: https://caniuse.com/mdn-api_readablestream_--asynciterator
-// WebKit Bugzilla: https://bugs.webkit.org/show_bug.cgi?id=194379
+/**
+ * @deprecated `ReadableStream` is async iterable in all baseline runtimes (Chrome 124+, Safari 27+). Use `for await (const chunk of stream)` directly.
+ * @see https://caniuse.com/mdn-api_readablestream_--asynciterator
+ */
 export async function* readableStreamToAsyncIterator<T>(res: ReadableStream<T>): AsyncGenerator<T, void, unknown> {
   // eslint-disable-next-line ts/strict-boolean-expressions
   if (res[Symbol.asyncIterator])
