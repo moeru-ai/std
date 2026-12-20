@@ -1,3 +1,5 @@
+import type { TypedFlatConfigItem } from '@antfu/eslint-config'
+
 import type { MoeruOptions } from '..'
 
 import { isInScope } from '../scope'
@@ -55,3 +57,18 @@ export const withNativeBackend = (options: MoeruOptions): MoeruOptions => {
     },
   }
 }
+
+export const vueCompat = (options: MoeruOptions): TypedFlatConfigItem[] =>
+  options.typescriptNativeBackend !== false && options.typescript !== false
+    ? [
+        {
+          files: ['**/*.vue', '**/*.vue/**'],
+          languageOptions: {
+            parserOptions: {
+              projectService: true,
+            },
+          },
+          name: 'moeru/typescript/vue-compat',
+        },
+      ]
+    : []

@@ -18,7 +18,7 @@ import { perfectionist } from './configs/perfectionist'
 import { preferArrow } from './configs/prefer-arrow'
 import { sonarjs } from './configs/sonarjs'
 import { sortPackageJsonWithScripts } from './configs/sort'
-import { detectNativeBackend, withNativeBackend } from './configs/typescript'
+import { detectNativeBackend, vueCompat, withNativeBackend } from './configs/typescript'
 import { isInScope } from './scope'
 
 export { GLOB_ALL_SRC, GLOB_ASTRO, GLOB_CSS, GLOB_EXCLUDE, GLOB_MARKDOWN, GLOB_MARKDOWN_CODE, GLOB_SRC, GLOB_STYLE, GLOB_SVELTE, GLOB_TS, GLOB_TSX, GLOB_VUE, GLOB_YAML } from '@antfu/eslint-config'
@@ -56,6 +56,7 @@ export const moeru = (userOptions: Partial<MoeruOptions> = {}): Awaitable<TypedF
     depend(),
     ignores(),
     markdown(),
+    vueCompat(options),
   ]
 
   if (options.jsonc !== false && options.sortPackageJsonScripts !== false)
