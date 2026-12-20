@@ -3,6 +3,8 @@ title: ESLint Config
 description: ESLint Configuration for Moeru AI.
 ---
 
+# ESLint Config
+
 A superset of `@antfu/eslint-config` with optional features:
 
 - [Oxlint](https://oxc.rs/docs/guide/usage/linter) Support (with easy-to-use `moeru-lint` script)
@@ -17,8 +19,8 @@ A superset of `@antfu/eslint-config` with optional features:
 
 You can use antfu's Starter Wizard to get started quickly:
 
-```package-install
-npx @antfu/eslint-config@latest
+```sh
+pnpm dlx @antfu/eslint-config@latest
 ```
 
 Replace `antfu()` to `defineConfig()`:
@@ -35,8 +37,8 @@ Replace `antfu()` to `defineConfig()`:
 
 ## Manual Install
 
-```package-install
-npm i -D eslint @antfu/eslint-config @moeru/eslint-config
+```sh
+pnpm add -D eslint @antfu/eslint-config @moeru/eslint-config
 ```
 
 ```ts
@@ -55,8 +57,8 @@ export { default } from '@moeru/eslint-config'
 
 ## With Oxlint
 
-```package-install
-npm i -D oxlint eslint-plugin-oxlint
+```sh
+pnpm add -D oxlint eslint-plugin-oxlint
 ```
 
 `@moeru/eslint-config` automatically detects if `oxlint` is installed, or you can specify it explicitly:
@@ -89,10 +91,10 @@ You can also use the `moeru-lint` script to simplify setup:
 
 Type-aware linting can run on the TypeScript 7 native compiler ([tsgo](https://typescript-eslint.io/packages/parser#experimental-native-backends) or [tsrs](https://github.com/oxc-project/tsrs)) instead of the classic TypeScript 6 program. Both native backends still require classic `typescript@^6` installed side-by-side.
 
-```package-install
-npm i -D typescript@^6 tsrs
+```sh
+pnpm add -D typescript@^6 tsrs
 # or
-npm i -D typescript@^6 @typescript/native@npm:typescript@^7
+pnpm add -D typescript@^6 @typescript/native@npm:typescript@^7
 ```
 
 `@moeru/eslint-config` automatically detects `tsrs` first, then `@typescript/native`, or you can specify it explicitly (`typescriptNativeBackend: 'tsgo' | 'tsrs' | false`).
@@ -101,8 +103,8 @@ npm i -D typescript@^6 @typescript/native@npm:typescript@^7
 
 ## With Anti-Slop
 
-```package-install
-npm i -D eslint-plugin-slop
+```sh
+pnpm add -D eslint-plugin-slop
 ```
 
 `@moeru/eslint-config` automatically detects `eslint-plugin-slop` and enables its rules against AI-generated slop (bloated comments, jargon, trivial wrappers). It complements the SonarJS rules instead of replacing them.

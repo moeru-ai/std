@@ -3,7 +3,7 @@ title: Trampoline
 description: Use recursion and avoid stack overflow.
 ---
 
-## trampoline
+# Trampoline
 
 Trampoline functions that accept both sync and async functions.
 

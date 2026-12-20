@@ -3,14 +3,14 @@ title: With Retry
 description: Simple retry wrapper with exponential backoff.
 ---
 
-## withRetry
+# With Retry
 
 ```ts twoslash
 import { withRetry } from '@moeru/std/with-retry'
 
 const run = async () =>
   fetch('https://example.com')
-    .then(res => {
+    .then((res) => {
       if (!res.ok)
         throw new Error(res.statusText)
       else
@@ -29,7 +29,7 @@ import { withRetry } from '@moeru/std/with-retry'
 
 const run = async () =>
   fetch('https://example.com')
-    .then(res => {
+    .then((res) => {
       if (!res.ok)
         throw new Error(res.statusText)
       else

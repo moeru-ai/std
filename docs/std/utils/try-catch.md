@@ -3,12 +3,12 @@ title: Try Catch
 description: Convert throwing functions into data/error objects.
 ---
 
-## tryCatch
+# Try Catch
 
 ```ts twoslash
 import { tryCatch } from '@moeru/std/try-catch'
 
-const parseJSON = (text: string) => JSON.parse(text)
+export const parseJSON = (text: string) => JSON.parse(text)
 
 const { data, error } = tryCatch(() => parseJSON('{"hello":"world"}'))
 

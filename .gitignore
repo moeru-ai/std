@@ -28,6 +28,7 @@ docs/.vercel
 docs/.source
 docs/out
 docs/next-env.d.ts
+docs/.vitepress/cache
 
 coverage
 .codex

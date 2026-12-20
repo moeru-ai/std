@@ -3,7 +3,7 @@ title: Merge
 description: Smaller alternative to defu.
 ---
 
-## merge
+# Merge
 
 ```ts twoslash
 import { merge } from '@moeru/std/merge'
@@ -24,6 +24,10 @@ const defaults: Options = {
 export const mergeOptions = (userOptions?: Partial<Options>) => merge<Options>(defaults, userOptions)
 
 mergeOptions({ a: 'userOptions' }) // { a: 'userOptions', b: { d: 114514 }}
-mergeOptions({ b: { c: 'foo' } }) // { a: 'defaults', b: { c: 'foo', d: 114514 }}
-mergeOptions({ b: { d: 1919810 } }) // { a: 'defaults', b: { d: 1919810 }}
+mergeOptions({
+  b: { c: 'foo' }
+}) // { a: 'defaults', b: { c: 'foo', d: 114514 }}
+mergeOptions({
+  b: { d: 1919810 }
+}) // { a: 'defaults', b: { d: 1919810 }}
 ```

@@ -3,6 +3,8 @@ title: Base64
 description: Encode/decode Base64 or Base64URL.
 ---
 
+# Base64
+
 ## encodeBase64
 
 ```ts twoslash

@@ -3,6 +3,8 @@ title: Results
 description: Small and tree-shakeable Result/Option implementation.
 ---
 
+# Results
+
 ## Option
 
 > compare with [Rust by Example](https://doc.rust-lang.org/rust-by-example/std/option.html)

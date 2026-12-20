@@ -2,6 +2,7 @@
   "extends": "@moeru/tsconfig/node.json",
   "include": [
     "docs/.vitepress/config.ts",
+    "docs/.vitepress/og.ts",
     "**/*.config.ts",
     "**/scripts/*.ts"
   ]

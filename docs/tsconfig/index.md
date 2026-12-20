@@ -3,8 +3,10 @@ title: TSConfig
 description: TypeScript Configuration for Moeru AI.
 ---
 
-```package-install
-npm i -D @moeru/tsconfig
+# TSConfig
+
+```sh
+pnpm add -D @moeru/tsconfig
 ```
 
 ```jsonc

@@ -3,8 +3,10 @@ title: Standard Library
 description: Runtime-agnostic TypeScript Utils for Moeru AI.
 ---
 
-```package-install
-npm i @moeru/std
+# Standard Library
+
+```sh
+pnpm add @moeru/std
 ```
 
 `@moeru/std` is a set of utility functions commonly used in the Moeru AI's project that are general-purpose and runtime-agnostic.

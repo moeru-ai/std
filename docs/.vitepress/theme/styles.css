@@ -1,0 +1,156 @@
+@import "@voidzero-dev/vitepress-theme/src/styles/index.css";
+
+@source "./**/*.vue";
+
+/* Brand color: black in light mode, white in dark mode */
+:root,
+:root[data-variant="voidzero"] {
+  --color-brand: #09090b;
+}
+
+:root.dark:not([data-theme])[data-variant="voidzero"],
+:root[data-theme="dark"][data-variant="voidzero"] {
+  --color-brand: #fafafa;
+}
+
+:root[data-theme="light"][data-variant="voidzero"] {
+  --color-brand: #09090b;
+}
+
+/* Grayscale design tokens */
+:root {
+  --color-white: #ffffff;
+  --color-primary: #09090b;
+  --color-beige: #f4f4f5;
+  --color-nickel: #27272a;
+  --color-grey: #71717a;
+  --color-stroke: #e4e4e7;
+  --color-midnight: #18181b;
+  --color-slate: #27272a;
+  --color-electric: #09090b;
+  --color-vite: #fafafa;
+  --color-space: #09090b;
+}
+
+/* VitePress grayscale mappings — light */
+:root,
+:root[data-theme="light"] {
+  --vp-c-text-1: #09090b;
+  --vp-c-text-2: #71717a;
+  --vp-c-text-3: #a1a1aa;
+
+  --vp-c-bg: #ffffff;
+  --vp-c-bg-alt: #f4f4f5;
+  --vp-c-bg-elv: #ffffff;
+  --vp-c-bg-soft: #f4f4f5;
+
+  --vp-c-border: #e4e4e7;
+  --vp-c-divider: #e4e4e7;
+  --vp-c-gutter: #e4e4e7;
+
+  --vp-c-brand-1: #09090b;
+  --vp-c-brand-2: #18181b;
+  --vp-c-brand-3: #09090b;
+  --vp-c-brand-soft: rgba(9, 9, 11, 0.08);
+
+  --vp-c-default-1: #e4e4e7;
+  --vp-c-default-2: #f4f4f5;
+  --vp-c-default-3: #ffffff;
+  --vp-c-default-soft: rgba(113, 113, 122, 0.12);
+
+  --vp-backdrop-bg-color: rgba(255, 255, 255, 0.7);
+}
+
+/* VitePress grayscale mappings — dark */
+:root.dark:not([data-theme]),
+:root[data-theme="dark"] {
+  --vp-c-text-1: #fafafa;
+  --vp-c-text-2: #a1a1aa;
+  --vp-c-text-3: #52525b;
+
+  --vp-c-bg: #09090b;
+  --vp-c-bg-alt: #18181b;
+  --vp-c-bg-elv: #18181b;
+  --vp-c-bg-soft: #27272a;
+
+  --vp-c-border: #27272a;
+  --vp-c-divider: #27272a;
+  --vp-c-gutter: #000000;
+
+  --vp-c-brand-1: #fafafa;
+  --vp-c-brand-2: #e4e4e7;
+  --vp-c-brand-3: #ffffff;
+  --vp-c-brand-soft: rgba(250, 250, 250, 0.12);
+
+  --vp-c-default-1: #3f3f46;
+  --vp-c-default-2: #27272a;
+  --vp-c-default-3: #18181b;
+  --vp-c-default-soft: rgba(161, 161, 170, 0.14);
+
+  --vp-backdrop-bg-color: rgba(9, 9, 11, 0.8);
+}
+
+.marketing-layout .VPHome {
+  border-left: 1px solid var(--vp-c-divider);
+  border-right: 1px solid var(--vp-c-divider);
+  margin: 0 16px 96px;
+  max-width: 1440px;
+}
+
+@media (min-width: 768px) {
+  .marketing-layout .VPHome {
+    margin-bottom: 128px;
+  }
+}
+
+@media (min-width: 1472px) {
+  .marketing-layout .VPHome {
+    margin-inline: auto;
+  }
+}
+
+.marketing-layout {
+  background-color: var(--vp-c-bg);
+  color: var(--vp-c-text-1);
+}
+
+.dark:not([data-theme]) .marketing-layout,
+[data-theme="dark"] .marketing-layout {
+  background-color: var(--vp-c-bg);
+  color: var(--vp-c-text-1);
+}
+
+.VPHomeHero .text {
+  color: var(--vp-c-text-2);
+}
+
+.VPHomeFeatures .VPFeature .title {
+  color: var(--vp-c-text-1);
+}
+
+:root.dark:not([data-theme]),
+:root[data-theme="dark"] {
+  --vp-button-brand-text: #09090b;
+  --vp-button-brand-hover-text: #09090b;
+  --vp-button-brand-active-text: #09090b;
+}
+
+/* Overrides logo size */
+.flex.flex-col.items-start.justify-center.-mx-2.px-2 {
+  .h-4 {
+    height: calc(var(--spacing) * 8) !important;
+  }
+}
+
+/* Native search is teleported outside the theme's scoped document layout. */
+.VPLocalSearchBox {
+  --vp-local-search-bg: var(--vp-c-bg);
+  --vp-local-search-result-bg: var(--vp-c-bg-soft);
+  --vp-local-search-result-border: var(--vp-c-border);
+  --vp-local-search-result-selected-bg: var(--vp-c-brand-soft);
+  --vp-local-search-result-selected-border: var(--vp-c-brand-1);
+  --vp-local-search-highlight-bg: var(--vp-c-text-1);
+  --vp-local-search-highlight-text: var(--vp-c-bg);
+
+  color: var(--vp-c-text-1);
+}

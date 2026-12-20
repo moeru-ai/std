@@ -4,38 +4,23 @@
   "version": "0.1.0-beta.20",
   "private": true,
   "scripts": {
-    "build": "next build",
-    "dev": "next dev",
-    "postinstall": "fumadocs-mdx",
-    "start": "next start"
-  },
-  "dependencies": {
-    "@orama/orama": "catalog:",
-    "clsx": "catalog:",
-    "fumadocs-core": "catalog:",
-    "fumadocs-mdx": "catalog:",
-    "fumadocs-twoslash": "catalog:",
-    "fumadocs-ui": "catalog:",
-    "lucide-react": "catalog:",
-    "motion": "catalog:",
-    "next": "catalog:",
-    "react": "catalog:",
-    "react-dom": "catalog:",
-    "tailwind-merge": "catalog:",
-    "twoslash": "catalog:"
+    "build": "vitepress build",
+    "dev": "vitepress dev",
+    "preview": "vitepress preview"
   },
   "devDependencies": {
     "@moeru/results": "workspace:^",
     "@moeru/std": "workspace:^",
-    "@tailwindcss/postcss": "catalog:",
-    "@types/mdx": "catalog:",
-    "@types/react": "catalog:",
-    "@types/react-dom": "catalog:",
-    "postcss": "catalog:",
-    "remark": "catalog:",
-    "remark-gfm": "catalog:",
-    "remark-mdx": "catalog:",
-    "tailwindcss": "catalog:",
-    "tw-animate-css": "catalog:"
+    "@nolebase/vitepress-plugin-git-changelog": "catalog:",
+    "@nolebase/vitepress-plugin-highlight-targeted-heading": "catalog:",
+    "@nolebase/vitepress-plugin-inline-link-preview": "catalog:",
+    "@nolebase/vitepress-plugin-meta": "catalog:",
+    "@shikijs/vitepress-twoslash": "catalog:",
+    "@types/node": "catalog:",
+    "@voidzero-dev/vitepress-theme": "catalog:",
+    "takumi-js": "catalog:",
+    "vitepress": "catalog:",
+    "vitepress-plugin-llms": "catalog:",
+    "vue": "catalog:"
   }
 }
