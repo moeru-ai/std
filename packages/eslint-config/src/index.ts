@@ -1,6 +1,7 @@
 import type { OptionsConfig as AntfuOptions, Awaitable, OptionsAntislop, TypedFlatConfigItem } from '@antfu/eslint-config'
 
 import type { PerfectionistOptions } from './configs/perfectionist'
+import type { SonarjsOptions } from './configs/sonarjs'
 
 import antfu from '@antfu/eslint-config'
 
@@ -28,7 +29,7 @@ export interface MoeruOptions extends AntfuOptions {
   oxlint: boolean | { oxlintrcPath: string }
   perfectionist: boolean | PerfectionistOptions
   preferArrow: boolean
-  sonarjs: boolean
+  sonarjs: boolean | SonarjsOptions
   sortPackageJsonScripts: boolean
   /** TS7 native backend for typed linting; auto-detected by default. */
   typescriptNativeBackend: 'tsgo' | 'tsrs' | false
@@ -63,7 +64,7 @@ export const moeru = (userOptions: Partial<MoeruOptions> = {}): Awaitable<TypedF
   if (options.masknet)
     results.push(masknet(options))
 
-  if (options.sonarjs)
+  if (options.sonarjs !== false)
     results.push(sonarjs(options))
 
   if (options.perfectionist !== false)

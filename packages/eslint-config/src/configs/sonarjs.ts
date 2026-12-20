@@ -6,6 +6,32 @@ import sonarjsPlugin from 'eslint-plugin-sonarjs'
 
 import { GLOB_SRC } from '@antfu/eslint-config'
 
+export interface SonarjsOptions {
+  subset?: boolean
+}
+
+const subsetRules: TypedFlatConfigItem['rules'] = {
+  'sonarjs/cognitive-complexity': ['error', 15],
+  'sonarjs/no-all-duplicated-branches': 'error',
+  'sonarjs/no-collapsible-if': 'error',
+  'sonarjs/no-commented-code': 'warn',
+  'sonarjs/no-dead-store': 'error',
+  'sonarjs/no-duplicated-branches': 'error',
+  'sonarjs/no-element-overwrite': 'error',
+  'sonarjs/no-empty-collection': 'error',
+  'sonarjs/no-gratuitous-expressions': 'error',
+  'sonarjs/no-identical-conditions': 'error',
+  'sonarjs/no-identical-expressions': 'error',
+  'sonarjs/no-identical-functions': 'error',
+  'sonarjs/no-invariant-returns': 'error',
+  'sonarjs/no-inverted-boolean-check': 'error',
+  'sonarjs/no-redundant-boolean': 'error',
+  'sonarjs/no-redundant-jump': 'error',
+  'sonarjs/no-unused-collection': 'error',
+  'sonarjs/no-use-of-empty-return-value': 'error',
+  'sonarjs/prefer-single-boolean-return': 'error',
+}
+
 export const sonarjs = (options: MoeruOptions): TypedFlatConfigItem[] => [
   {
     files: [GLOB_SRC],
@@ -15,7 +41,9 @@ export const sonarjs = (options: MoeruOptions): TypedFlatConfigItem[] => [
     },
     rules: {
     // https://github.com/SonarSource/SonarJS/blob/master/packages/jsts/src/rules/README.md#for-eslint-9
-      ...(sonarjsPlugin.configs!.recommended as TypedFlatConfigItem).rules,
+      ...(typeof options.sonarjs === 'object' && options.sonarjs.subset
+        ? subsetRules
+        : (sonarjsPlugin.configs!.recommended as TypedFlatConfigItem).rules),
       'sonarjs/fixme-tag': 'warn',
       'sonarjs/no-commented-code': 'warn',
       // allow nested conditional

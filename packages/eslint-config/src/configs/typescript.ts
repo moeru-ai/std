@@ -41,6 +41,9 @@ export const withNativeBackend = (options: MoeruOptions): MoeruOptions => {
       ...current,
       parserOptions: {
         ...parserOptions,
+        ...(parserOptions?.extraFileExtensions === undefined
+          ? { extraFileExtensions: [] }
+          : {}),
         projectService: {
           ...(typeof projectService === 'object'
             ? projectService

@@ -72,7 +72,9 @@ else {
   const fixSuggestions = values['fix-suggestions'] ? '--fix-suggestions' : ''
   const cache = values['no-cache'] ? '' : '--cache'
   const cacheLocation = values['cache-location'] ? ['--cache-location', values['cache-location']] : []
-  const cacheStrategy = values['cache-strategy'] ? ['--cache-strategy', values['cache-strategy']] : []
+  const cacheStrategy = values['no-cache']
+    ? []
+    : ['--cache-strategy', values['cache-strategy'] ?? 'content']
   const concurrency = values.concurrency ? ['--concurrency', values.concurrency] : []
 
   // NOTICE: since oxlint cannot handle unsupported file paths, if
@@ -102,19 +104,45 @@ else {
     }
   }
 
-  await run('oxlint', oxcArgs, {
-    nodeOptions: {
-      stdio: 'inherit',
-    },
-  })
+  /** @param {Parameters<typeof import('tinyexec').x>} options */
+  const exec = async (...options) => {
+    const result = await x(...options)
+    return result.exitCode ?? 0
+  }
 
-  await run('eslint', eslintArgs, {
-    nodeOptions: {
-      stdio: 'inherit',
-      env: {
-        ...env,
-        ESLINT_FLAGS: eslintFlags,
+  if (values.fix || values['fix-dangerously'] || values['fix-suggestions']) {
+    await run('oxlint', oxcArgs, {
+      nodeOptions: {
+        stdio: 'inherit',
       },
-    }
-  })
+    })
+    await run('eslint', eslintArgs, {
+      nodeOptions: {
+        stdio: 'inherit',
+        env: {
+          ...env,
+          ESLINT_FLAGS: eslintFlags,
+        },
+      },
+    })
+  }
+  else {
+    const [oxlintExitCode, eslintExitCode] = await Promise.all([
+      exec('oxlint', oxcArgs, {
+        nodeOptions: {
+          stdio: 'inherit',
+        },
+      }),
+      exec('eslint', eslintArgs, {
+        nodeOptions: {
+          stdio: 'inherit',
+          env: {
+            ...env,
+            ESLINT_FLAGS: eslintFlags,
+          },
+        },
+      }),
+    ])
+    process.exitCode = oxlintExitCode || eslintExitCode
+  }
 }

@@ -111,6 +111,13 @@ npm i -D eslint-plugin-slop
 
 By default the full `recommended-natural` rule set is enabled, with style imports (e.g. CSS modules) sorted last. Passing `perfectionist: { sortImportsOnly: true }` keeps only the `sort-imports` rule with the same grouping.
 
+## Performance
+
+- Install `tsrs` so typed linting runs on the native backend instead of the classic TypeScript program.
+- `moeru-lint` runs oxlint and ESLint in parallel (sequentially with `--fix`) and defaults to `--cache-strategy content`, which survives fresh CI checkouts where mtimes change; pass `--cache-strategy metadata` to opt out.
+- Pass `--concurrency auto` to `moeru-lint` to lint files across worker threads on large repositories.
+- SonarJS is the most expensive part of typed linting (its 230 recommended rules account for roughly a third of rule time on large codebases). Passing `sonarjs: { subset: true }` keeps only the curated dead/redundant-code rules (the same subset `@antfu/eslint-config` uses for its antislop preset).
+
 ## Progressive Migration
 
 You may only want to enable some plugins initially, or progressively enable the remaining ones later.
