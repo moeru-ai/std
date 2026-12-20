@@ -80,17 +80,19 @@ export const masknet = (options: MoeruOptions): TypedFlatConfigItem[] => [
     },
   },
   ...(typeof options.typescript === 'object' && 'tsconfigPath' in options.typescript
-    ? [{
-      files: [GLOB_TS, GLOB_TSX],
-      ignores: [GLOB_MARKDOWN_CODE, GLOB_ASTRO_TS],
-      name: 'moeru/masknet/rules-type-aware',
-      rules: {
-        // most of the time we just need to use the default error
-        // '@masknet/no-default-error': 'error',
-        '@masknet/no-unsafe-date': 'error',
-        '@masknet/string-no-unneeded-to-string': 'warn',
-      },
-    } satisfies TypedFlatConfigItem]
+    ? [
+{
+  files: [GLOB_TS, GLOB_TSX],
+  ignores: [GLOB_MARKDOWN_CODE, GLOB_ASTRO_TS],
+  name: 'moeru/masknet/rules-type-aware',
+  rules: {
+    // most of the time we just need to use the default error
+    // '@masknet/no-default-error': 'error',
+    '@masknet/no-unsafe-date': 'error',
+    '@masknet/string-no-unneeded-to-string': 'warn',
+  },
+} satisfies TypedFlatConfigItem,
+      ]
     : []
   ),
 ]

@@ -28,7 +28,10 @@ describe('@moeru/results', () => {
 
   // https://doc.rust-lang.org/std/option/enum.Option.html#examples-24
   it('option.andThen', () => {
-    const arr2D = [['A0', 'A1'], ['B0', 'B1']]
+    const arr2D = [
+      ['A0', 'A1'],
+      ['B0', 'B1'],
+    ]
     const getArr2D = (index: number) => arr2D.at(index)
       ? some(arr2D[index])
       : none

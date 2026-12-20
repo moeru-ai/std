@@ -17,7 +17,9 @@ describe('base64', () => {
   })
 
   it('should decode base64 strings', () => {
-    expect([...decodeBase64('SGVsbG8=')]).toEqual([72, 101, 108, 108, 111])
+    expect([
+      ...decodeBase64('SGVsbG8='),
+    ]).toEqual([72, 101, 108, 108, 111])
   })
 })
 
@@ -27,6 +29,8 @@ describe('base64url', () => {
   })
 
   it('should decode base64url strings', () => {
-    expect([...decodeBase64Url('-_8')]).toEqual([251, 255])
+    expect([
+      ...decodeBase64Url('-_8'),
+    ]).toEqual([251, 255])
   })
 })

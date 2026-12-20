@@ -85,6 +85,18 @@ You can also use the `moeru-lint` script to simplify setup:
 
 `moeru-lint` enables [ESLint Caching](https://eslint.org/docs/latest/use/command-line-interface#caching) by default to speed things up, you can disable it with `--no-cache`.
 
+## With TypeScript 7 Native Backend
+
+Type-aware linting can run on the TypeScript 7 native compiler ([tsgo](https://typescript-eslint.io/packages/parser#experimental-native-backends) or [tsrs](https://github.com/oxc-project/tsrs)) instead of the classic TypeScript 6 program. Both native backends still require classic `typescript@^6` installed side-by-side.
+
+```package-install
+npm i -D typescript@^6 tsrs
+# or
+npm i -D typescript@^6 @typescript/native@npm:typescript@^7
+```
+
+`@moeru/eslint-config` automatically detects `tsrs` first, then `@typescript/native`, or you can specify it explicitly (`typescriptNativeBackend: 'tsgo' | 'tsrs' | false`).
+
 ## Progressive Migration
 
 You may only want to enable some plugins initially, or progressively enable the remaining ones later.

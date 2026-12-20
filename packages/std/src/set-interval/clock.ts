@@ -7,7 +7,9 @@ export const setClockInterval = (func: (...args: any[]) => any, interval: number
 
   const timerId = Math.floor(Math.random() * 1e10)
   // Normalize once so invalid/negative intervals don't leak into scheduling math.
-  const safeInterval = Number.isFinite(interval) ? Math.max(0, interval) : 0
+  const safeInterval = Number.isFinite(interval)
+    ? Math.max(0, interval)
+    : 0
 
   const recurFunc = () => {
     func()

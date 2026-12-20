@@ -13,6 +13,7 @@ import { perfectionist } from './configs/perfectionist'
 import { preferArrow } from './configs/prefer-arrow'
 import { sonarjs } from './configs/sonarjs'
 import { sortPackageJsonWithScripts } from './configs/sort'
+import { detectNativeBackend, withNativeBackend } from './configs/typescript'
 
 export interface MoeruOptions extends AntfuOptions {
   masknet: boolean
@@ -21,6 +22,8 @@ export interface MoeruOptions extends AntfuOptions {
   preferArrow: boolean
   sonarjs: boolean
   sortPackageJsonScripts: boolean
+  /** TS7 native backend for typed linting; auto-detected by default. */
+  typescriptNativeBackend: 'tsgo' | 'tsrs' | false
 }
 
 const defaults: MoeruOptions = {
@@ -31,10 +34,11 @@ const defaults: MoeruOptions = {
   sonarjs: true,
   sortPackageJsonScripts: true,
   typescript: { tsconfigPath: './tsconfig.json' },
+  typescriptNativeBackend: detectNativeBackend(),
 }
 
 export const moeru = (userOptions: Partial<MoeruOptions> = {}): Awaitable<TypedFlatConfigItem[]>[] => {
-  const options: MoeruOptions = merge(defaults, userOptions)
+  const options: MoeruOptions = withNativeBackend(merge(defaults, userOptions))
 
   const results: Awaitable<TypedFlatConfigItem[]>[] = [
     deMorgan(),
@@ -49,7 +53,7 @@ export const moeru = (userOptions: Partial<MoeruOptions> = {}): Awaitable<TypedF
     results.push(masknet(options))
 
   if (options.sonarjs)
-    results.push(sonarjs())
+    results.push(sonarjs(options))
 
   if (options.perfectionist)
     results.push(perfectionist())
@@ -65,7 +69,7 @@ export const moeru = (userOptions: Partial<MoeruOptions> = {}): Awaitable<TypedF
 
 // eslint-disable-next-line ts/promise-function-async
 export const defineConfig = (userOptions: Partial<MoeruOptions> = {}, ...userConfigs: Array<Parameters<typeof antfu>[1]>): ReturnType<typeof antfu> => {
-  const options: MoeruOptions = merge(defaults, userOptions)
+  const options: MoeruOptions = withNativeBackend(merge(defaults, userOptions))
 
   return antfu(options, ...moeru(options), ...userConfigs ?? [])
 }

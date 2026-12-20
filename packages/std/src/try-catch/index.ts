@@ -5,7 +5,10 @@ export const tryCatch = <
   T extends () => unknown,
 >(fn: T): TryCatchResult<ReturnType<T>> => {
   try {
-    return { data: fn() as ReturnType<T>, error: undefined }
+    return {
+      data: fn() as ReturnType<T>,
+      error: undefined,
+    }
   }
   catch (error) {
     return { data: undefined, error }

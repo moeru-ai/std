@@ -18,16 +18,22 @@ packageJson.exports = Object.fromEntries([
 
 packageJson.publishConfig = {
   exports: Object.fromEntries([
-    ['.', {
-      types: './dist/index.d.ts',
-      // eslint-disable-next-line perfectionist/sort-objects
-      default: './dist/index.js',
-    }],
-    ...exports.map(e => [`./${e}`, {
-      types: `./dist/${e}/index.d.ts`,
-      // eslint-disable-next-line perfectionist/sort-objects
-      default: `./dist/${e}/index.js`,
-    }]),
+    [
+      '.',
+      {
+        types: './dist/index.d.ts',
+        // eslint-disable-next-line perfectionist/sort-objects
+        default: './dist/index.js',
+      },
+    ],
+    ...exports.map(e => [
+      `./${e}`,
+      {
+        types: `./dist/${e}/index.d.ts`,
+        // eslint-disable-next-line perfectionist/sort-objects
+        default: `./dist/${e}/index.js`,
+      },
+    ]),
     ['./package.json', './package.json'],
   ]),
   main: './dist/index.js',

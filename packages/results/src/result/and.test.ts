@@ -18,7 +18,10 @@ describe('@moeru/results', () => {
 
   // https://doc.rust-lang.org/std/result/enum.Result.html#examples-26
   it('result.andThen', () => {
-    const arr2D = [['A0', 'A1'], ['B0', 'B1']]
+    const arr2D = [
+      ['A0', 'A1'],
+      ['B0', 'B1'],
+    ]
     const getArr2D = (index: number): Result<string[], string> => arr2D.at(index)
       ? ok(arr2D[index])
       : err('not found')

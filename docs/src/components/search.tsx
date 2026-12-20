@@ -46,7 +46,10 @@ export const SearchDialog = (props: SharedProps) => {
           <SearchDialogClose />
         </SearchDialogHeader>
         {/* eslint-disable-next-line @masknet/jsx-no-logical */}
-        <SearchDialogList items={query.data !== 'empty' ? query.data : null} />
+        <SearchDialogList items={query.data !== 'empty'
+          ? query.data
+          : null}
+        />
       </SearchDialogContent>
     </DefaultSearchDialog>
   )

@@ -12,13 +12,14 @@ describe('@moeru/results', () => {
 
   // https://doc.rust-lang.org/std/result/enum.Result.html#examples-3
   it('result.isErrAnd', () => {
-    enum ErrorKind {
-      NotFound = 'NotFound',
-      PermissionDenied = 'PermissionDenied',
-    }
+    const ErrorKind = {
+      NotFound: 'NotFound',
+      PermissionDenied: 'PermissionDenied',
+    } as const
+    type ErrorKindValue = typeof ErrorKind[keyof typeof ErrorKind]
 
-    expect(isErrAnd(err(ErrorKind.NotFound), e => e === ErrorKind.NotFound)).toBe(true)
-    expect(isErrAnd(err(ErrorKind.PermissionDenied), e => e === ErrorKind.NotFound)).toBe(false)
+    expect(isErrAnd(err<unknown, ErrorKindValue>(ErrorKind.NotFound), e => e === ErrorKind.NotFound)).toBe(true)
+    expect(isErrAnd(err<unknown, ErrorKindValue>(ErrorKind.PermissionDenied), e => e === ErrorKind.NotFound)).toBe(false)
     expect(isErrAnd(ok(123), e => e === ErrorKind.NotFound)).toBe(false)
     expect(isErrAnd(err('foo'), e => e.length > 1)).toBe(true)
   })
