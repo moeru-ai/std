@@ -107,6 +107,10 @@ npm i -D eslint-plugin-slop
 
 `@moeru/eslint-config` automatically detects `eslint-plugin-slop` and enables its rules against AI-generated slop (bloated comments, jargon, trivial wrappers). It complements the SonarJS rules instead of replacing them.
 
+## Perfectionist
+
+By default the full `recommended-natural` rule set is enabled, with style imports (e.g. CSS modules) sorted last. Passing `perfectionist: { sortImportsOnly: true }` keeps only the `sort-imports` rule with the same grouping.
+
 ## Progressive Migration
 
 You may only want to enable some plugins initially, or progressively enable the remaining ones later.

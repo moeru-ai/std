@@ -1,15 +1,31 @@
-import type { TypedFlatConfigItem } from '@antfu/eslint-config'
+import type { OptionsOverrides, TypedFlatConfigItem } from '@antfu/eslint-config'
+
+import type { MoeruOptions } from '..'
 
 import perfectionistPlugin from 'eslint-plugin-perfectionist'
 
-import { GLOB_SRC } from '@antfu/eslint-config'
+import { GLOB_ASTRO, GLOB_SRC, GLOB_SVELTE, GLOB_VUE } from '@antfu/eslint-config'
 
-export const perfectionist = (): TypedFlatConfigItem[] => [
+export interface PerfectionistOptions extends OptionsOverrides {
+  sortImportsOnly?: boolean
+}
+
+export const perfectionist = (options: MoeruOptions['perfectionist']): TypedFlatConfigItem[] => [
   {
-    files: [GLOB_SRC],
+    files: [
+      GLOB_SRC,
+      GLOB_ASTRO,
+      GLOB_SVELTE,
+      GLOB_VUE,
+    ],
     name: 'moeru/perfectionist/rules',
+    plugins: {
+      perfectionist: perfectionistPlugin,
+    },
     rules: {
-      ...perfectionistPlugin.configs['recommended-natural'].rules,
+      ...(typeof options === 'object' && options.sortImportsOnly
+        ? {}
+        : perfectionistPlugin.configs['recommended-natural'].rules),
       'perfectionist/sort-imports': [
         'error',
         {
@@ -35,6 +51,7 @@ export const perfectionist = (): TypedFlatConfigItem[] => [
             ['value-parent', 'value-sibling', 'value-index'],
             'side-effect',
             'side-effect-style',
+            'style',
             'ts-equals-import',
             'unknown',
           ],
@@ -43,6 +60,9 @@ export const perfectionist = (): TypedFlatConfigItem[] => [
           type: 'natural',
         },
       ],
+      ...(typeof options === 'object'
+        ? options.overrides
+        : undefined),
     },
   },
 ]

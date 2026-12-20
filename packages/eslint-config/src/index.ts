@@ -1,5 +1,7 @@
 import type { OptionsConfig as AntfuOptions, Awaitable, OptionsAntislop, TypedFlatConfigItem } from '@antfu/eslint-config'
 
+import type { PerfectionistOptions } from './configs/perfectionist'
+
 import antfu from '@antfu/eslint-config'
 
 import { merge } from '@moeru/std/merge'
@@ -8,6 +10,7 @@ import { antislopCompat, withAntislop } from './configs/antislop'
 import { deMorgan } from './configs/de-morgan'
 import { depend } from './configs/depend'
 import { ignores } from './configs/ignores'
+import { markdown } from './configs/markdown'
 import { masknet } from './configs/masknet'
 import { oxlint } from './configs/oxlint'
 import { perfectionist } from './configs/perfectionist'
@@ -17,11 +20,13 @@ import { sortPackageJsonWithScripts } from './configs/sort'
 import { detectNativeBackend, withNativeBackend } from './configs/typescript'
 import { isInScope } from './scope'
 
+export { GLOB_ALL_SRC, GLOB_ASTRO, GLOB_CSS, GLOB_EXCLUDE, GLOB_MARKDOWN, GLOB_MARKDOWN_CODE, GLOB_SRC, GLOB_STYLE, GLOB_SVELTE, GLOB_TS, GLOB_TSX, GLOB_VUE, GLOB_YAML } from '@antfu/eslint-config'
+
 export interface MoeruOptions extends AntfuOptions {
   antislop: boolean | OptionsAntislop
   masknet: boolean
   oxlint: boolean | { oxlintrcPath: string }
-  perfectionist: boolean
+  perfectionist: boolean | PerfectionistOptions
   preferArrow: boolean
   sonarjs: boolean
   sortPackageJsonScripts: boolean
@@ -49,6 +54,7 @@ export const moeru = (userOptions: Partial<MoeruOptions> = {}): Awaitable<TypedF
     deMorgan(),
     depend(),
     ignores(),
+    markdown(),
   ]
 
   if (options.jsonc !== false && options.sortPackageJsonScripts !== false)
@@ -60,8 +66,8 @@ export const moeru = (userOptions: Partial<MoeruOptions> = {}): Awaitable<TypedF
   if (options.sonarjs)
     results.push(sonarjs(options))
 
-  if (options.perfectionist)
-    results.push(perfectionist())
+  if (options.perfectionist !== false)
+    results.push(perfectionist(options.perfectionist))
 
   if (options.preferArrow)
     results.push(preferArrow())
@@ -76,7 +82,7 @@ export const moeru = (userOptions: Partial<MoeruOptions> = {}): Awaitable<TypedF
 export const defineConfig = (userOptions: Partial<MoeruOptions> = {}, ...userConfigs: Array<Parameters<typeof antfu>[1]>): ReturnType<typeof antfu> => {
   const options: MoeruOptions = withAntislop(withNativeBackend(merge(defaults, userOptions)))
 
-  return antfu(options, ...moeru(options), ...userConfigs ?? [])
+  return antfu({ ...options, perfectionist: false }, ...moeru(options), ...userConfigs ?? [])
 }
 
 const config: ReturnType<typeof antfu> = defineConfig()

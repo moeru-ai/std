@@ -24,6 +24,8 @@ export const sonarjs = (options: MoeruOptions): TypedFlatConfigItem[] => [
       'sonarjs/no-nested-functions': 'off',
       // allow nested template literals
       'sonarjs/no-nested-template-literals': 'off',
+      // duplicates ts/no-unused-vars
+      'sonarjs/no-unused-vars': 'off',
       // allow `'foo' | (string & {})` for autocompletion
       'sonarjs/no-useless-intersection': 'off',
       // allow pseudo random
